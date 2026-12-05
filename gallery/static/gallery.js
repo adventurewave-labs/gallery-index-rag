@@ -6,6 +6,7 @@ const build = get("build");
 const useModel = get("use-model");
 const stages = Array.from(document.querySelectorAll("[data-stage]"));
 const formatter = new Intl.NumberFormat("en");
+const localImages = {16568: "/water-lilies.jpg", 20684: "/rainy-day.jpg", 77333: "/great-wave.jpg"};
 const active = ["fetch", "vectorize", "open"];
 let asking = false;
 let hasIndex = false;
@@ -131,8 +132,7 @@ function sourceCard(source, i) {
   image.alt = "";
   image.loading = "lazy";
   image.addEventListener("load", () => figure.replaceChildren(image));
-  image.src = source.id === 77333 ? "/great-wave.jpg"
-    : "https://www.artic.edu/iiif/2/" + encodeURIComponent(source.image_id) + "/full/200,/0/default.jpg";
+  image.src = localImages[source.id] || "https://www.artic.edu/iiif/2/" + encodeURIComponent(source.image_id) + "/full/200,/0/default.jpg";
   figure.append(image);
   image.addEventListener("error", () => image.remove());
   const caption = element("span");
