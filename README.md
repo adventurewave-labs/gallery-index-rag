@@ -21,7 +21,7 @@ The server listens on loopback for local use. **make run-codespace** listens on 
 
 ## Verify in Codespaces
 
-Run **make browser-setup** followed by **make verify** in the Codespace terminal. The dev container’s Debian image can install Playwright system dependencies with **sudo .venv/bin/python -m playwright install-deps chromium** if required.
+Run **make browser-setup** followed by **make verify** in the Codespace terminal. The dev container includes Chromium’s Linux system dependencies.
 
 The suite exercises the real public export, local ONNX embeddings, Qdrant ranking, restart persistence and Chromium. Browser screenshots and logs go in **qa-output/**. An OpenRouter fixture exercises the answer, citation and unsafe-markup paths. If an OpenRouter key is present, the smoke test also requires a real provider answer.
 
