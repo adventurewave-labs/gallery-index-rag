@@ -125,8 +125,11 @@ def select_records(archive, progress):
         if not match or not entry.isfile() or entry.size > 256 * 1024:
             continue
         object_id = int(match[1])
-        with archive.extractfile(entry) as source:
-            item = normalize(json.load(source), object_id)
+        try:
+            with archive.extractfile(entry) as source:
+                item = normalize(json.load(source), object_id)
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            continue
         if item is None:
             continue
         if object_id in REQUIRED:

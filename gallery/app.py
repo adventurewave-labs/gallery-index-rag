@@ -9,6 +9,7 @@ import threading
 from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .catalogue import ARCHIVE
 from .generation import DEFAULT_MODEL, GenerationProblem, OpenRouter
@@ -40,6 +41,11 @@ def create_app(root=None, index_factory=CatalogueIndex, generator=None):
             index.close()
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+    hosts = ["localhost", "127.0.0.1"]
+    if codespace := os.getenv("CODESPACE_NAME"):
+        domain = os.getenv("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN", "app.github.dev")
+        hosts.append(f"{codespace}-8080.{domain}")
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts, www_redirect=False)
 
     @app.middleware("http")
     async def protect_browser(request: Request, call_next):

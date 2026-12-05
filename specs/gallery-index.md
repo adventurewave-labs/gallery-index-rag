@@ -19,7 +19,7 @@ The first round established Art Institute of Chicago provenance, local embedding
 
 1. Open the private preview and build the index. Show transferred bytes, selected records and generated vectors as the measurements become available.
 2. Ask the suggested Monet, Hokusai or Caillebotte questions. Inspect an evidence card to see the museum text, collection metadata, source URL and cosine similarity. Use the selected source numbers beside an answer to jump to the evidence.
-3. Keep the question and evidence visible during provider errors. Label retrieval-only mode when the environment has no OpenRouter key and provide setup instructions in the repository. In keyless mode, describe a below-threshold result as no strong match. In generation mode, let the model abstain when the passages do not answer the question.
+3. Keep the question and evidence visible during provider errors. Label retrieval-only mode when the environment has no OpenRouter key and provide setup instructions in the repository. Describe results below the 0.53 cosine threshold as no strong match. Let the model abstain when the retrieved passages do not answer the question.
 4. Keep the CC0 opening artwork local for predictable rendering. Credit the Chicago impression with accession 1952.343, museum object 77333. The wave retrieval check uses a separate Chicago impression, object 24645. When a separate result thumbnail is unavailable, keep its text and object link available.
 
 ### Acceptance

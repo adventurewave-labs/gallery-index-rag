@@ -1,17 +1,17 @@
 import io
 import json
 from pathlib import Path
+import tarfile
 import tempfile
 import threading
 import time
 import unittest
-from unittest.mock import patch
 from urllib.error import HTTPError
 
 from fastapi.testclient import TestClient
 
 from gallery.app import create_app
-from gallery.catalogue import BoundedReader, ImportProblem, normalize
+from gallery.catalogue import BoundedReader, ImportProblem, PER_ARTIST, normalize, select_records
 from gallery.generation import ENDPOINT, GenerationProblem, OpenRouter
 from gallery.index import CatalogueIndex
 
@@ -59,13 +59,14 @@ class IndexTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as root:
             app = create_app(root, lambda folder: CatalogueIndex(folder, slow, FixtureEmbeddings()))
-            with TestClient(app) as client:
+            with TestClient(app, base_url="http://127.0.0.1") as client:
                 try:
                     self.assertEqual(client.post("/api/import", json={}).status_code, 202)
                     self.assertEqual(client.post("/api/import", json={}).status_code, 409)
                     self.assertEqual(client.post("/api/ask", json={"question": "Water Lilies"}).status_code, 409)
                     self.assertEqual(client.post("/api/import", content="x").status_code, 415)
                     self.assertEqual(client.post("/api/import", json={}, headers={"Sec-Fetch-Site": "cross-site"}).status_code, 415)
+                    self.assertEqual(client.get("/api/status", headers={"Host": "rebound.example"}).status_code, 400)
                 finally:
                     proceed.set()
                 wait(app.state.index)
@@ -73,6 +74,25 @@ class IndexTests(unittest.TestCase):
 
 
 class CatalogueTests(unittest.TestCase):
+    def test_selection_keeps_lowest_eligible_ids_and_all_anchors(self):
+        sample = io.BytesIO()
+        anchors = {16568: "Claude Monet", 20684: "Gustave Caillebotte", 24645: "Katsushika Hokusai"}
+        entries = [(i, "Claude Monet") for i in range(PER_ARTIST + 10, 0, -1)] + list(anchors.items())
+        with tarfile.open(fileobj=sample, mode="w") as archive:
+            for object_id, artist in [(700, None), *entries]:
+                body = b"malformed JSON" if artist is None else json.dumps({
+                    "title": f"Artwork {object_id}", "artist_title": artist, "artwork_type_title": "Painting",
+                    "is_public_domain": True, "image_id": ART["image_id"], "description": ART["description"],
+                }).encode()
+                entry = tarfile.TarInfo(f"json/artworks/{object_id}.json")
+                entry.size = len(body)
+                archive.addfile(entry, io.BytesIO(body))
+
+        sample.seek(0)
+        with tarfile.open(fileobj=sample, mode="r|") as archive:
+            selected = select_records(archive, lambda scanned, count: None)
+        self.assertEqual([item["id"] for item in selected], [*range(1, PER_ARTIST + 1), *anchors])
+
     def test_rights_and_html_normalization(self):
         raw = {
             "title": "  Water   Lilies  ", "artist_title": "Claude Monet",
@@ -140,7 +160,7 @@ class GenerationTests(unittest.TestCase):
                 root=Path(root), index_factory=lambda folder: CatalogueIndex(folder, fixture_import, FixtureEmbeddings()),
                 generator=OpenRouter(EXAMPLE_KEY, send=invalid),
             )
-            with TestClient(app) as client, patch.dict("os.environ", {"OPENROUTER_API_KEY": EXAMPLE_KEY}):
+            with TestClient(app, base_url="http://127.0.0.1") as client:
                 client.post("/api/import", json={})
                 wait(app.state.index)
                 result = client.post("/api/ask", json={"question": "Water Lilies?"})

@@ -11,7 +11,7 @@ test-setup: setup
 	$(VENV_PYTHON) -m pip install -r requirements-test.txt
 
 browser-setup: test-setup
-	$(VENV_PYTHON) -m playwright install chromium
+	$(VENV_PYTHON) -m playwright install chromium --only-shell
 
 run:
 	$(VENV_PYTHON) -m gallery

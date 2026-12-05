@@ -76,7 +76,7 @@ def fixture_browser(browser, directory):
             page.get_by_role("button", name="Build index").click()
         expect(page.get_by_role("button", name="Search collection")).to_be_enabled(timeout=15000)
         page.get_by_role("button", name="Monet’s water").click()
-        expect(page.get_by_text("<strong>Reflections</strong> appear in the work.", exact=True)).to_be_visible()
+        expect(page.locator("#result-summary .answer-text")).to_contain_text("<strong>Reflections</strong> appear in the work.")
         page.get_by_role("button", name="Open evidence 1, Water Lilies").press("Enter")
         expect(page.get_by_text("Water and reflections.", exact=False)).to_be_visible()
         assert page.locator("#result-summary strong").count() == 0
