@@ -1,0 +1,7 @@
+.venv/
+.gallery/
+__pycache__/
+.env
+.env.*
+.DS_Store
+qa-output/
