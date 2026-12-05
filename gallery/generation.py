@@ -99,7 +99,6 @@ class OpenRouter:
         request = Request(ENDPOINT, data=json.dumps(body).encode(), headers={
             "Authorization": f"Bearer {self.key}",
             "Content-Type": "application/json",
-            "X-OpenRouter-Title": "Gallery Index",
         }, method="POST")
         try:
             with self.send(request, timeout=35) as stream:

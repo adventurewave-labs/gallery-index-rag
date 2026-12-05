@@ -4,7 +4,7 @@ Gallery Index is an AdventureWave Labs demo that turns part of the Art Institute
 
 ## Open in GitHub Codespaces
 
-[Create a Gallery Index Codespace](https://github.com/codespaces/new?hide_repo_select=true&repo=adventurewave-labs%2Fgallery-index&ref=demo%2Fgallery-index)
+[Create a Gallery Index Codespace](https://codespaces.new/adventurewave-labs/gallery-index?ref=demo%2Fgallery-index)
 
 The dev container installs Python dependencies and runs the preview on port 8080. Open **Gallery Index** in the Ports panel if a tab does not open automatically. Keep the port private.
 

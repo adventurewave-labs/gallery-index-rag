@@ -1,5 +1,6 @@
 import io
 import json
+import os
 from pathlib import Path
 
 from gallery.app import create_app
@@ -46,7 +47,7 @@ def fixture_send(request, timeout):
 
 def fixture_app():
     return create_app(
-        root=Path("qa-output/fixture-data"),
+        root=Path(os.environ["GALLERY_FIXTURE_DATA_DIR"]),
         index_factory=lambda root: CatalogueIndex(root, fixture_import, FixtureEmbeddings()),
         generator=OpenRouter(EXAMPLE_KEY, send=fixture_send),
     )

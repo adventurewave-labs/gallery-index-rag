@@ -41,8 +41,10 @@ async function api(path, body) {
     body: JSON.stringify(body),
   };
   const response = await fetch(path, options);
-  const payload = await response.json();
-  if (!response.ok) throw new Error(typeof payload.detail === "string" ? payload.detail : "The request could not finish.");
+  const payload = await response.json().catch(() => null);
+  if (!response.ok || !payload) {
+    throw new Error(typeof payload?.detail === "string" ? payload.detail : "The request could not finish.");
+  }
   return payload;
 }
 

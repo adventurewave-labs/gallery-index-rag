@@ -61,9 +61,9 @@ def server(log, environment, fixture=False):
                 process.wait()
 
 
-def fixture_browser(browser):
+def fixture_browser(browser, directory):
     log = OUTPUT / "fixture.log"
-    environment = {**os.environ, "HF_HUB_DISABLE_TELEMETRY": "1"}
+    environment = {**os.environ, "HF_HUB_DISABLE_TELEMETRY": "1", "GALLERY_FIXTURE_DATA_DIR": directory}
     with server(log, environment, fixture=True):
         page = browser.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
         errors = []
@@ -145,7 +145,8 @@ if __name__ == "__main__":
     with sync_playwright() as playwright, TemporaryDirectory(prefix="gallery-live-", dir=OUTPUT) as directory:
         browser = playwright.chromium.launch(headless=True)
         try:
-            fixture_browser(browser)
+            with TemporaryDirectory(prefix="gallery-fixture-", dir=OUTPUT) as fixture_directory:
+                fixture_browser(browser, fixture_directory)
             live_browser(browser, directory, bool(os.getenv("OPENROUTER_API_KEY", "").strip()))
         finally:
             browser.close()
