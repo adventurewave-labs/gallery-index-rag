@@ -42,9 +42,10 @@ def create_app(root=None, index_factory=CatalogueIndex, generator=None):
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     hosts = ["localhost", "127.0.0.1"]
-    if codespace := os.getenv("CODESPACE_NAME"):
+    if os.getenv("CODESPACES") == "true":
+        codespace = os.getenv("CODESPACE_NAME")
         domain = os.getenv("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN", "app.github.dev")
-        hosts.append(f"{codespace}-8080.{domain}")
+        hosts.append(f"{codespace}-8080.{domain}" if codespace else f"*.{domain}")
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts, www_redirect=False)
 
     @app.middleware("http")

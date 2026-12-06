@@ -3,6 +3,7 @@ const form = get("ask-form");
 const question = get("question");
 const submit = get("ask");
 const build = get("build");
+const begin = get("begin");
 const useModel = get("use-model");
 const stages = Array.from(document.querySelectorAll("[data-stage]"));
 const formatter = new Intl.NumberFormat("en");
@@ -77,6 +78,9 @@ function renderStatus(status) {
     : "BGE Small · 384 dimensions";
   get("open-detail").textContent = index ? formatter.format(index.count) + " artworks · Qdrant" : "Qdrant · cosine similarity";
   build.disabled = isWorking || starting;
+  begin.hidden = hasIndex || isWorking;
+  begin.disabled = starting;
+  get("return-to-question").hidden = !hasIndex;
   build.firstChild.textContent = isWorking ? "Building index " : index ? "Rebuild index " : "Build index ";
 
   const time = status.elapsed_ms > 0 ? Math.max(1, Math.round(status.elapsed_ms / 1000)) + " s" : "";
@@ -102,9 +106,15 @@ async function poll() {
   }
 }
 
+begin.addEventListener("click", () => {
+  get("pipeline").scrollIntoView({block: "nearest"});
+  build.click();
+});
+
 build.addEventListener("click", async () => {
   starting = true;
   build.disabled = true;
+  begin.disabled = true;
   try {
     await api("/api/import", {});
   } catch (error) {
@@ -112,6 +122,7 @@ build.addEventListener("click", async () => {
       statusLabel(get("index-badge"), "Unavailable", "error");
       get("pipeline-note").textContent = error.message;
       build.disabled = false;
+      begin.disabled = false;
       return;
     }
   } finally {

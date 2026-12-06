@@ -73,7 +73,7 @@ def fixture_browser(browser, directory):
         expect(page.get_by_alt_text("Hokusai woodblock print", exact=False)).to_be_visible()
         expect(page.get_by_alt_text("Hokusai woodblock print", exact=False)).to_have_js_property("complete", True)
         if not api("status")["index"]:
-            page.get_by_role("button", name="Build index").click()
+            page.locator("#build").click()
         expect(page.get_by_role("button", name="Search collection")).to_be_enabled(timeout=15000)
         page.get_by_role("button", name="Monet’s water").click()
         expect(page.locator("#result-summary .answer-text")).to_contain_text("<strong>Reflections</strong> appear in the work.")
@@ -85,7 +85,7 @@ def fixture_browser(browser, directory):
         assert page.evaluate("document.documentElement.scrollWidth === window.innerWidth")
         assert not errors, errors
         assert EXAMPLE_KEY not in page.content()
-        page.screenshot(path=OUTPUT / "mobile.png", full_page=True, animations="disabled")
+        page.screenshot(path=OUTPUT / "fixture-mobile.png", full_page=True, animations="disabled")
         page.close()
     assert EXAMPLE_KEY not in log.read_text()
 
@@ -96,9 +96,9 @@ def live_browser(browser, directory, signed):
     with server(log, environment):
         page = browser.new_page(viewport={"width": 1440, "height": 950}, reduced_motion="reduce")
         page.goto(BASE)
-        expect(page.get_by_role("button", name="Build index")).to_be_enabled()
+        expect(page.locator("#begin")).to_be_enabled()
         page.screenshot(path=OUTPUT / "opening.png", full_page=True, animations="disabled")
-        page.get_by_role("button", name="Build index").click()
+        page.locator("#begin").click()
         seen = set()
         deadline = time.monotonic() + 420
         while time.monotonic() < deadline:
@@ -131,6 +131,10 @@ def live_browser(browser, directory, signed):
         else:
             expect(page.get_by_text("Vector search", exact=True)).to_be_visible()
         page.screenshot(path=OUTPUT / "search.png", full_page=True, animations="disabled")
+        page.set_viewport_size({"width": 390, "height": 844})
+        page.locator("#source-list summary").first.click()
+        assert page.evaluate("document.documentElement.scrollWidth === window.innerWidth")
+        page.screenshot(path=OUTPUT / "mobile.png", full_page=True, animations="disabled")
         page.close()
 
     with server(OUTPUT / "restart.log", environment):
