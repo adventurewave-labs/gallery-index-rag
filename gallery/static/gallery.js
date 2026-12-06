@@ -237,4 +237,13 @@ for (const suggestion of document.querySelectorAll("[data-question]")) {
   });
 }
 
-poll();
+if (window.location.protocol === "file:") {
+  get("file-preview").hidden = false;
+  form.hidden = true;
+  document.querySelector(".workspace").hidden = true;
+  document.querySelector(".masthead nav").hidden = true;
+  document.querySelector(".skip-link").setAttribute("href", "#file-preview");
+  document.querySelector(".skip-link").textContent = "Skip to the launch link";
+} else {
+  poll();
+}

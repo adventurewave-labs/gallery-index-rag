@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#f8f8f3">
   <title>Gallery Index · AdventureWave Labs</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="/styles.css">
-  <script type="module" src="/gallery.js"></script>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./gallery.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#question">Skip to the collection search</a>
@@ -25,6 +25,10 @@
         <p class="collection-label">Art Institute of Chicago collection</p>
         <h1 id="page-title">Ask the<br>collection.</h1>
         <p class="intro-copy">Explore paintings and prints through the museum records behind them.</p>
+        <div id="file-preview" class="file-preview" hidden>
+          <p>This is the visual preview. Open the app in Codespaces to build the index and ask a question.</p>
+          <a class="build hero-build" href="https://codespaces.new/adventurewave-labs/gallery-index/tree/demo/gallery-index">Open in Codespaces <span aria-hidden="true">↗</span></a>
+        </div>
         <form id="ask-form" class="ask-form">
           <label for="question">Your question</label>
           <div class="field">
@@ -48,7 +52,7 @@
 
       <figure class="featured">
         <div class="art-mat">
-          <img src="/great-wave.jpg" width="1500" height="1037"
+          <img src="./great-wave.jpg" width="1500" height="1037"
                alt="Hokusai woodblock print of a curling blue wave looming over boats, with Mount Fuji beneath a pink sky.">
         </div>
         <figcaption>
