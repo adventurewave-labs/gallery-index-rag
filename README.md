@@ -4,7 +4,9 @@
 
 gallery-index-rag is an AdventureWave Labs demo that turns part of the Art Institute of Chicago’s public catalogue into a searchable vector database. It imports museum records, embeds them locally, opens a persistent Qdrant index, and shows the records retrieved for each question. OpenRouter can use those records to generate a cited answer.
 
-Explore the [project landing page](https://adventurewave-labs.github.io/gallery-index-rag/) or the [architecture diagram](docs/assets/gallery-index-rag-infographic.png).
+Explore the [project landing page](https://adventurewave-labs.github.io/gallery-index-rag/) or the [architecture diagram](docs/assets/gallery-index-rag-infographic.png). The landing page sends free-form queries to a read-only index of the museum export and displays the returned catalogue records.
+
+The public search container builds its catalogue on first start. Send traffic after `GET /api/health` reports the indexed record count. The public service needs no OpenRouter key.
 
 ## How a question becomes an answer
 

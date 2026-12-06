@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="See how gallery-index-rag turns Art Institute of Chicago records into a Qdrant index and retrieves the evidence behind OpenRouter answers.">
+  <meta name="description" content="Search selected Art Institute of Chicago paintings and prints using the live Qdrant index. Follow each match back to the museum record.">
   <meta name="theme-color" content="#14263a">
   <meta property="og:title" content="gallery-index-rag · AdventureWave Labs">
   <meta property="og:description" content="Build a museum vector index. Ask a question. Follow the answer back to the artwork.">
@@ -14,6 +14,7 @@
   <link rel="canonical" href="https://adventurewave-labs.github.io/gallery-index-rag/">
   <link rel="icon" href="assets/gallery-index-rag-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/release.css">
+  <script src="assets/search.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -36,6 +37,7 @@
         <span>gallery-index-rag</span>
       </a>
       <nav aria-label="Project">
+        <a href="#live-search">Live search</a>
         <a href="#examples">Examples</a>
         <a href="#pipeline">How it works</a>
         <a href="#downloads">Downloads</a>
@@ -49,10 +51,19 @@
         <div class="intro">
           <p class="context">AdventureWave Labs · Museum catalogue demo</p>
           <h1 id="hero-title">Ask the art collection.</h1>
-          <p>Watch records from the Art Institute of Chicago become a searchable Qdrant index. Ask a question and open the museum sources behind the answer.</p>
+          <p>Search selected paintings and prints from the Art Institute of Chicago. Each match links to the museum’s own catalogue record.</p>
+          <form class="search-form" id="live-search" data-search-url="https://gallery-index-search-production.up.railway.app/api/search" hidden>
+            <label for="art-query">Search the live index</label>
+            <div class="search-controls">
+              <input id="art-query" name="query" type="search" placeholder="Boats in stormy seas" minlength="2" maxlength="300" required>
+              <button class="action primary" type="submit">Search</button>
+            </div>
+            <p class="search-status" role="status"></p>
+          </form>
+          <noscript><p>Live search requires JavaScript. Recorded examples are available below.</p></noscript>
           <div class="hero-actions">
-            <a class="action primary" href="https://codespaces.new/adventurewave-labs/gallery-index-rag">Launch the demo</a>
-            <a class="action quiet" href="https://github.com/adventurewave-labs/gallery-index-rag">View on GitHub</a>
+            <a class="action quiet" href="https://codespaces.new/adventurewave-labs/gallery-index-rag">Build your own index</a>
+            <a href="https://github.com/adventurewave-labs/gallery-index-rag">View on GitHub</a>
           </div>
         </div>
         <figure class="print">
@@ -62,9 +73,14 @@
       </div>
     </section>
 
+    <section class="wrap area search-results" id="search-results" aria-labelledby="search-results-title" hidden>
+      <h2 id="search-results-title" tabindex="-1">Catalogue matches</h2>
+      <ol class="match-list"></ol>
+    </section>
+
     <section class="wrap area example-area" id="examples" aria-labelledby="example-title">
       <div class="section-intro">
-        <h2 id="example-title">Follow a result back to the artwork.</h2>
+        <h2 id="example-title">Recorded examples</h2>
         <p>Open a question to see one of the top matches from the release validation run. Each score comes from Qdrant’s cosine comparison against the indexed museum records.</p>
       </div>
       <div class="examples">
