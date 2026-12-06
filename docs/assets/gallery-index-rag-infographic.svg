@@ -1,6 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title description">
   <title id="title">From catalogue to answer</title>
   <desc id="description">The Art Institute’s public export supplies museum records. FastEmbed produces vectors stored in Qdrant. Retrieved records ground optional OpenRouter answers.</desc>
+  <style>
+    .transfer { animation: transfer 6s ease-in-out infinite; }
+    .results { animation-delay: 2s; }
+    .stage { fill: none; stroke: #bb914f; stroke-width: 3; opacity: .15; animation: stage 6s ease-in-out infinite; }
+    .embed { animation-delay: 2s; }
+    .retrieve { animation-delay: 4s; }
+    @keyframes transfer { 0%, 30%, 100% { opacity: 0; transform: translateX(0); } 7% { opacity: 1; } 26% { opacity: 0; transform: translateX(43px); } }
+    @keyframes stage { 0%, 30%, 100% { opacity: .15; } 12%, 21% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .transfer, .stage { animation: none; } .transfer { opacity: 0; } }
+  </style>
   <rect width="1200" height="620" fill="#e5edf0"/>
   <text x="58" y="67" fill="#365870" font-family="Arial, sans-serif" font-size="22" font-weight="700">gallery-index-rag</text>
   <text x="54" y="139" fill="#14263a" font-family="Georgia, serif" font-size="64">From catalogue to answer</text>
@@ -12,6 +22,11 @@
   <rect x="58" y="207" width="320" height="223" rx="7" fill="#faf8f0"/>
   <rect x="435" y="207" width="313" height="223" rx="7" fill="#14263a"/>
   <rect x="805" y="207" width="337" height="223" rx="7" fill="#faf8f0"/>
+  <rect class="stage" x="58" y="207" width="320" height="223" rx="7"/>
+  <rect class="stage embed" x="435" y="207" width="313" height="223" rx="7"/>
+  <rect class="stage retrieve" x="805" y="207" width="337" height="223" rx="7"/>
+  <circle class="transfer" cx="384" cy="306" r="4" fill="#9c6519"/>
+  <circle class="transfer results" cx="754" cy="306" r="4" fill="#9c6519"/>
 
   <g font-family="Arial, sans-serif">
     <g fill="#365870" font-size="19" font-weight="700">
