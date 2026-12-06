@@ -6,6 +6,10 @@ gallery-index-rag is an AdventureWave Labs demo that turns part of the Art Insti
 
 Explore the [project landing page](https://adventurewave-labs.github.io/gallery-index-rag/) or the [architecture diagram](docs/assets/gallery-index-rag-infographic.png).
 
+## How a question becomes an answer
+
+![Animated diagram. Import museum records, embed the text into Qdrant, then retrieve the evidence behind an OpenRouter answer.](docs/assets/gallery-index-rag-infographic.svg)
+
 ## Release downloads
 
 - [Source archive](https://github.com/adventurewave-labs/gallery-index-rag/releases/download/v0.1.0/gallery-index-rag-v0.1.0-source.tar.gz)

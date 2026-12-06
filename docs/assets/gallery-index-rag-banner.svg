@@ -3,12 +3,15 @@
   <desc id="description">AdventureWave Labs museum catalogue demo. Build an index. Ask the collection.</desc>
   <style>
     .pulse { animation: float 5s ease-in-out infinite; }
+    .signal { stroke-dasharray: 62 600; animation: sweep 6s linear infinite; }
     @keyframes float { 50% { transform: translateY(-9px); } }
-    @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+    @keyframes sweep { from { stroke-dashoffset: 62; } to { stroke-dashoffset: -600; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .signal { animation: none; } }
   </style>
   <path fill="#14263a" d="M0 0h1200v272H0z"/>
   <path d="M774 272c101-13 151-159 259-180 76-15 124 31 167 53v127H774Z" fill="#254762"/>
   <path d="M837 272c111-26 111-131 219-147 52-8 100 9 144 47" fill="none" stroke="#91aebb" stroke-width="2"/>
+  <path class="signal" d="M837 272c111-26 111-131 219-147 52-8 100 9 144 47" pathLength="600" fill="none" stroke="#f2ca8d" stroke-width="4" stroke-linecap="round"/>
   <path d="M0 250h1200" fill="none" stroke="#688499"/>
   <g class="pulse" fill="#f2ca8d">
     <circle cx="979" cy="77" r="6"/><circle cx="1009" cy="57" r="3"/><circle cx="1040" cy="72" r="4"/><circle cx="1105" cy="83" r="3"/>
