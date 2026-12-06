@@ -54,6 +54,18 @@ figcaption { font-size: .77rem; margin-top: 9px; }
 .area { padding-block: clamp(43px, 6vw, 83px); }
 h2 { font-size: clamp(3rem, 5.25vw, 5rem); letter-spacing: -.022em; }
 .section-intro p { margin-top: 11px; max-width: 54ch; color: var(--muted); }
+.example-area { padding-bottom: 0; }
+.examples { margin-top: 24px; max-width: 920px; }
+.examples details { border-top: 1px solid var(--edge); }
+.examples details:last-child { border-bottom: 1px solid var(--edge); }
+.examples summary { padding-block: 12px; cursor: pointer; font-weight: 700; }
+.examples summary::marker { color: #476f86; }
+.example-result { display: flex; align-items: start; gap: 16px; padding: 8px 0 18px 17px; }
+.example-result img { width: 104px; height: 86px; object-fit: cover; border: 1px solid var(--edge); }
+.example-result .score { color: #365870; font-size: .75rem; font-variant-numeric: tabular-nums; font-weight: 760; }
+.example-result h3 { margin: 3px 0; }
+.example-result p, .example-result a { font-size: .84rem; }
+.example-result a { display: inline-block; margin-top: 4px; }
 .flow { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; margin: 27px 0; padding: 0; border-block: 1px solid var(--edge); counter-reset: steps; }
 .flow li { padding: 19px 21px 23px; counter-increment: steps; }
 .flow li + li { border-inline-start: 1px solid var(--edge); }
@@ -78,6 +90,7 @@ h3 { font-size: 1.1rem; margin-bottom: 6px; letter-spacing: -.016em; }
   h1 { font-size: clamp(4.35rem, 14vw, 6.7rem); }
   .flow li { padding-inline: 0; }
   .flow li + li { border-inline-start: 0; border-top: 1px solid var(--edge); }
+  nav a:first-child { display: none; }
 }
 @media (max-width: 365px) {
   .wordmark img { width: 28px; }

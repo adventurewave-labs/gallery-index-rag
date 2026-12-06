@@ -13,6 +13,7 @@
     },
     "uat": [
       {"path": "", "contains": "Ask the art collection.", "link": "llms.txt"},
+      {"path": "", "contains": "0.877 cosine similarity", "link": "assets/gallery-index-rag-infographic.png"},
       {"path": "", "contains": "SHA-256 checksums", "link": "assets/gallery-index-rag-infographic.png"},
       {"path": "assets/release.css", "contains": "--marine:"},
       {"path": "assets/gallery-index-rag-infographic.svg", "contains": "Museum evidence"},

@@ -36,6 +36,7 @@
         <span>gallery-index-rag</span>
       </a>
       <nav aria-label="Project">
+        <a href="#examples">Examples</a>
         <a href="#pipeline">How it works</a>
         <a href="#downloads">Downloads</a>
       </nav>
@@ -58,6 +59,51 @@
           <img src="assets/great-wave.jpg" width="1500" height="1037" alt="Hokusai’s print of a curling wave and three boats with Mount Fuji in the distance." fetchpriority="high">
           <figcaption>Katsushika Hokusai, <a href="https://www.artic.edu/artworks/77333">Under the Wave off Kanagawa</a> · Art Institute of Chicago, CC0</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section class="wrap area example-area" id="examples" aria-labelledby="example-title">
+      <div class="section-intro">
+        <h2 id="example-title">Follow a result back to the artwork.</h2>
+        <p>Open a question to see one of the top matches from the release validation run. Each score comes from Qdrant’s cosine comparison against the indexed museum records.</p>
+      </div>
+      <div class="examples">
+        <details open>
+          <summary>How does Monet depict water and reflections in Water Lilies?</summary>
+          <div class="example-result">
+            <img src="assets/water-lilies.jpg" width="400" height="385" alt="Detail of Claude Monet’s Water Lilies.">
+            <div>
+              <p class="score">0.877 cosine similarity</p>
+              <h3>Water Lilies</h3>
+              <p>Claude Monet · Art Institute of Chicago object 16568</p>
+              <a href="https://www.artic.edu/artworks/16568">Read the museum record</a>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary>What is happening in Hokusai’s Under the Wave off Kanagawa?</summary>
+          <div class="example-result">
+            <img src="assets/great-wave.jpg" width="1500" height="1037" alt="Hokusai’s wave curling above three boats.">
+            <div>
+              <p class="score">0.777 cosine similarity</p>
+              <h3>Under the Wave off Kanagawa</h3>
+              <p>Katsushika Hokusai · Art Institute of Chicago object 77333</p>
+              <a href="https://www.artic.edu/artworks/77333">Read the museum record</a>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary>How does Caillebotte depict city life in Paris Street; Rainy Day?</summary>
+          <div class="example-result">
+            <img src="assets/rainy-day.jpg" width="400" height="310" alt="Detail of Gustave Caillebotte’s Paris Street; Rainy Day.">
+            <div>
+              <p class="score">0.865 cosine similarity</p>
+              <h3>Paris Street; Rainy Day</h3>
+              <p>Gustave Caillebotte · Art Institute of Chicago object 20684</p>
+              <a href="https://www.artic.edu/artworks/20684">Read the museum record</a>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 
