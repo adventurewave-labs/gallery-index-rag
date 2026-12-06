@@ -19,5 +19,5 @@ for attempt in {1..80}; do
   sleep 0.25
 done
 
-echo "Gallery Index did not start. See .gallery/server.log." >&2
+echo "gallery-index-rag did not start. See .gallery/server.log." >&2
 exit 1

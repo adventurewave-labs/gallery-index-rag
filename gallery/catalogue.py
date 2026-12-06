@@ -148,7 +148,7 @@ def select_records(archive, progress):
 
 def fetch_catalogue(update):
     deadline = time.monotonic() + 180
-    request = Request(ARCHIVE, headers={"User-Agent": "GalleryIndex/1.0 (AdventureWave Labs)"})
+    request = Request(ARCHIVE, headers={"User-Agent": "gallery-index-rag/0.1.0 (AdventureWave Labs)"})
     with urlopen(request, timeout=15) as response:
         compressed = BoundedReader(response, 220 * MIB, deadline)
         length = response.headers.get("Content-Length", "")

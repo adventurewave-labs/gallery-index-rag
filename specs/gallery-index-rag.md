@@ -1,8 +1,8 @@
-# Gallery Index PRD
+# gallery-index-rag PRD
 
 ## Round 1 · Product and source
 
-Gallery Index is an AdventureWave Labs demo that turns a public museum catalogue into a searchable vector database. A presenter starts with an empty index, watches the import, asks a question and opens the museum records used as evidence. The opening panel features Hokusai’s *Under the Wave off Kanagawa*. The working view pairs the question and answer with ranked artwork cards and the ingestion timeline.
+gallery-index-rag is an AdventureWave Labs demo that turns a public museum catalogue into a searchable vector database. A presenter starts with an empty index, watches the import, asks a question and opens the museum records used as evidence. The opening panel features Hokusai’s *Under the Wave off Kanagawa*. The working view pairs the question and answer with ranked artwork cards and the ingestion timeline.
 
 The first round established Art Institute of Chicago provenance, local embeddings and persistence, server-side OpenRouter, keyless search, and one privately forwarded Codespaces preview. The independent review asked for a defined sample, explicit image and description rights, secret containment, and tests for treating imported text as untrusted.
 

@@ -1,5 +1,5 @@
 {
-  "name": "Gallery Index",
+  "name": "gallery-index-rag",
   "build": {
     "dockerfile": "Dockerfile"
   },
@@ -9,7 +9,7 @@
   ],
   "portsAttributes": {
     "8080": {
-      "label": "Gallery Index",
+      "label": "gallery-index-rag",
       "onAutoForward": "openBrowser"
     }
   },

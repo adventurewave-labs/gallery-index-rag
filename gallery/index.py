@@ -52,7 +52,7 @@ class CatalogueIndex:
             fcntl.flock(self.guard, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             self.guard.close()
-            raise RuntimeError("Gallery Index is already running with this data directory.") from None
+            raise RuntimeError("gallery-index-rag is already running with this data directory.") from None
 
         self.importer = importer
         self.embeddings = embeddings or Embeddings(self.root / "models")

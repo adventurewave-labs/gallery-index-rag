@@ -1,4 +1,4 @@
-"""The only generation adapter used by Gallery Index."""
+"""The OpenRouter adapter used by gallery-index-rag."""
 
 import json
 from urllib.error import HTTPError
