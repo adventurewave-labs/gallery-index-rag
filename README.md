@@ -29,6 +29,10 @@ The dev container installs Python dependencies and runs the preview on port 8080
 3. To enable generated answers, create a Codespaces secret named **OPENROUTER_API_KEY** for this repository, then stop and restart the Codespace. The optional **OPENROUTER_MODEL** environment variable defaults to **openai/gpt-4.1-mini**. Use a model that supports OpenRouter’s structured output. Search works without the key.
 4. Use **Rebuild index** to replay the import. The existing snapshot stays searchable during the rebuild, and reopening the Codespace reuses the most recent completed index.
 
+The 31-second walkthrough condenses a fresh Codespace boot and a 129-second index build.
+
+![Codespace boot, museum catalogue import, embedding progress for 107 artworks, and a Great Wave search in Qdrant.](docs/assets/gallery-rag-codespace-demo.gif)
+
 ## Run on the Mac
 
 Use Python 3.12. Run **make setup** followed by **make run**, then open **http://127.0.0.1:8080**. For generated answers, provide **OPENROUTER_API_KEY** through the process environment using your secret manager.
