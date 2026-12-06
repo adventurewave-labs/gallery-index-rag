@@ -184,14 +184,14 @@ class CatalogueIndex:
                 shutil.rmtree(self.root / name, ignore_errors=True)
                 pointer.unlink(missing_ok=True)
 
-    def search(self, question):
+    def search(self, question, *, min_score=MIN_SCORE):
         with self.lock:
             if self.database is None:
                 return None
         query = self.embeddings.question(question)
         with self.lock:
             hits = self.database.query_points(
-                COLLECTION, query=query, limit=5, score_threshold=MIN_SCORE, with_payload=True,
+                COLLECTION, query=query, limit=5, score_threshold=min_score, with_payload=True,
             ).points
             snapshot = self.current["snapshot"]
         return snapshot, [dict(hit.payload, score=round(hit.score, 4)) for hit in hits]
