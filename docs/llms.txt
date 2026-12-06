@@ -1,0 +1,9 @@
+# gallery-index-rag
+
+> AdventureWave Labs demo that turns an Art Institute of Chicago catalogue sample into a persistent Qdrant vector index. Users can inspect retrieved museum sources and generate cited answers with an OpenRouter key.
+
+- [Project landing page](https://adventurewave-labs.github.io/gallery-index-rag/)
+- [Source code and setup](https://github.com/adventurewave-labs/gallery-index-rag)
+- [Release downloads](https://github.com/adventurewave-labs/gallery-index-rag/releases)
+- [Full technical summary](https://adventurewave-labs.github.io/gallery-index-rag/llms-full.txt)
+- [Art Institute catalogue data](https://github.com/art-institute-of-chicago/api-data)

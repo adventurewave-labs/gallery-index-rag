@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See how gallery-index-rag turns Art Institute of Chicago records into a Qdrant index and retrieves the evidence behind OpenRouter answers.">
+  <meta name="theme-color" content="#14263a">
+  <meta property="og:title" content="gallery-index-rag · AdventureWave Labs">
+  <meta property="og:description" content="Build a museum vector index. Ask a question. Follow the answer back to the artwork.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://adventurewave-labs.github.io/gallery-index-rag/">
+  <meta property="og:image" content="https://adventurewave-labs.github.io/gallery-index-rag/assets/gallery-index-rag-infographic.png">
+  <title>gallery-index-rag · AdventureWave Labs</title>
+  <link rel="canonical" href="https://adventurewave-labs.github.io/gallery-index-rag/">
+  <link rel="icon" href="assets/gallery-index-rag-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/release.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "gallery-index-rag",
+      "description": "A museum catalogue RAG demo with local Qdrant embeddings and optional OpenRouter answers.",
+      "url": "https://adventurewave-labs.github.io/gallery-index-rag/",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Linux",
+      "softwareVersion": "0.1.0",
+      "license": "https://github.com/adventurewave-labs/gallery-index-rag/blob/main/LICENSE"
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="https://github.com/adventurewave-labs/gallery-index-rag">
+        <img src="assets/gallery-index-rag-mark.svg" width="36" height="36" alt="">
+        <span>gallery-index-rag</span>
+      </a>
+      <nav aria-label="Project">
+        <a href="#pipeline">How it works</a>
+        <a href="#downloads">Downloads</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <p class="context">AdventureWave Labs · Museum catalogue demo</p>
+          <h1 id="hero-title">Ask the art collection.</h1>
+          <p>Watch records from the Art Institute of Chicago become a searchable Qdrant index. Ask a question and open the museum sources behind the answer.</p>
+          <div class="hero-actions">
+            <a class="action primary" href="https://codespaces.new/adventurewave-labs/gallery-index-rag">Launch the demo</a>
+            <a class="action quiet" href="https://github.com/adventurewave-labs/gallery-index-rag">View on GitHub</a>
+          </div>
+        </div>
+        <figure class="print">
+          <img src="assets/great-wave.jpg" width="1500" height="1037" alt="Hokusai’s print of a curling wave and three boats with Mount Fuji in the distance." fetchpriority="high">
+          <figcaption>Katsushika Hokusai, <a href="https://www.artic.edu/artworks/77333">Under the Wave off Kanagawa</a> · Art Institute of Chicago, CC0</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap area" id="pipeline" aria-labelledby="pipeline-title">
+      <div class="section-intro">
+        <h2 id="pipeline-title">From catalogue to answer</h2>
+        <p>The preview shows each stage while it runs, including how many records it reads and how many vectors it stores.</p>
+      </div>
+      <ol class="flow">
+        <li><h3>Import the records</h3><p>Download the museum’s public export and select public-domain paintings and prints with catalogue descriptions.</p></li>
+        <li><h3>Build the vector index</h3><p>Encode each description as a 384-dimensional text vector with FastEmbed and store it with the artwork metadata in Qdrant.</p></li>
+        <li><h3>Ask with evidence</h3><p>Retrieve the closest records and inspect their similarity scores. With an OpenRouter key, generate an answer that cites those records.</p></li>
+      </ol>
+      <figure class="diagram">
+        <a href="assets/gallery-index-rag-infographic.svg">
+          <img src="assets/gallery-index-rag-infographic.svg" width="1200" height="620" alt="Architecture diagram showing museum JSON flowing through local embeddings and Qdrant into evidence-backed answers.">
+        </a>
+        <figcaption><a href="assets/gallery-index-rag-infographic.png">Download the architecture diagram as PNG</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="downloads" id="downloads" aria-labelledby="download-title">
+      <div class="wrap area download-inner">
+        <div class="section-intro">
+          <h2 id="download-title">Get the release</h2>
+          <p>Run the demo in a private Codespace or on a Mac with Python 3.12. The release includes the app source and a standalone copy of this landing page.</p>
+        </div>
+        <ul class="download-list">
+          <li><a href="https://github.com/adventurewave-labs/gallery-index-rag/releases/download/v0.1.0/gallery-index-rag-v0.1.0-source.tar.gz">Source archive</a><span>tar.gz</span></li>
+          <li><a href="https://github.com/adventurewave-labs/gallery-index-rag/releases/download/v0.1.0/gallery-index-rag-v0.1.0-landing.zip">Landing page archive</a><span>ZIP</span></li>
+          <li><a href="https://github.com/adventurewave-labs/gallery-index-rag/releases/download/v0.1.0/SHA256SUMS">SHA-256 checksums</a><span>Text</span></li>
+        </ul>
+        <p class="sources">Catalogue data and artwork credits are documented in the repository. <a href="https://github.com/adventurewave-labs/gallery-index-rag#what-is-indexed">Data and credits</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>AdventureWave Labs</span>
+    <a href="llms.txt">Project summary</a>
+    <a href="https://github.com/adventurewave-labs/gallery-index-rag/releases">GitHub releases</a>
+  </footer>
+</body>
+</html>

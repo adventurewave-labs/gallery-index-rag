@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title description">
+  <title id="title">From catalogue to answer</title>
+  <desc id="description">The Art Institute’s public export supplies museum records. FastEmbed produces vectors stored in Qdrant. Retrieved records ground optional OpenRouter answers.</desc>
+  <rect width="1200" height="620" fill="#e5edf0"/>
+  <text x="58" y="67" fill="#365870" font-family="Arial, sans-serif" font-size="22" font-weight="700">gallery-index-rag</text>
+  <text x="54" y="139" fill="#14263a" font-family="Georgia, serif" font-size="64">From catalogue to answer</text>
+
+  <g stroke="#9bb0bc" fill="none" stroke-width="2">
+    <path d="M384 306h43l-10-10m10 10-10 10"/>
+    <path d="M754 306h43l-10-10m10 10-10 10"/>
+  </g>
+  <rect x="58" y="207" width="320" height="223" rx="7" fill="#faf8f0"/>
+  <rect x="435" y="207" width="313" height="223" rx="7" fill="#14263a"/>
+  <rect x="805" y="207" width="337" height="223" rx="7" fill="#faf8f0"/>
+
+  <g font-family="Arial, sans-serif">
+    <g fill="#365870" font-size="19" font-weight="700">
+      <text x="84" y="254">01 · Import</text>
+      <text x="831" y="254">03 · Retrieve</text>
+    </g>
+    <text x="461" y="254" fill="#f2ca8d" font-size="19" font-weight="700">02 · Embed and store</text>
+    <g fill="#14263a" font-size="26" font-weight="700">
+      <text x="84" y="305">Museum records</text>
+      <text x="831" y="305">Museum evidence</text>
+    </g>
+    <text x="461" y="305" fill="#faf8f0" font-size="26" font-weight="700">Local vector index</text>
+    <g fill="#485d6a" font-size="20">
+      <text x="84" y="354">Art Institute public export</text>
+      <text x="84" y="384">Artwork text and object IDs</text>
+      <text x="831" y="354">Top matches with scores</text>
+      <text x="831" y="384">OpenRouter answer with citations</text>
+    </g>
+    <g fill="#e5edf0" font-size="20">
+      <text x="461" y="354">384-dimensional embeddings</text>
+      <text x="461" y="384">Persistent local Qdrant store</text>
+    </g>
+    <text x="57" y="540" fill="#14263a" font-size="25" font-weight="700">Example query</text>
+    <text x="57" y="579" fill="#485d6a" font-size="24">How does Monet depict water and reflections in Water Lilies?</text>
+  </g>
+</svg>

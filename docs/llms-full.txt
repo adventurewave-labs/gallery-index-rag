@@ -1,0 +1,11 @@
+# gallery-index-rag
+
+https://adventurewave-labs.github.io/gallery-index-rag/
+
+gallery-index-rag is an AdventureWave Labs retrieval-augmented generation demo. It downloads the Art Institute of Chicago’s public API export and selects public-domain paintings and prints with catalogue descriptions. The demo uses FastEmbed’s BGE Small model to produce one 384-dimensional text vector per artwork, then stores the vectors and metadata in a persistent local Qdrant index.
+
+The browser shows the import stages, ranked records, similarity scores, and museum links. Retrieval works without a key. Optional OpenRouter generation uses the submitted question and the retrieved museum records, then validates the cited object IDs. Configure the key as OPENROUTER_API_KEY in the server environment.
+
+Run the demo in GitHub Codespaces or on a Mac with Python 3.12. Build the index once and reopen it on later runs. Rebuild index explicitly to replay import. Source, setup instructions, licenses, and release archives are available at https://github.com/adventurewave-labs/gallery-index-rag.
+
+Public-domain artwork images are credited to the Art Institute of Chicago and available under CC0. Catalogue descriptions are attributed under CC BY 4.0. The software is released under the MIT license.

@@ -1,10 +1,20 @@
 # gallery-index-rag
 
+![gallery-index-rag · Build an index. Ask the collection.](docs/assets/gallery-index-rag-banner.svg)
+
 gallery-index-rag is an AdventureWave Labs demo that turns part of the Art Institute of Chicago’s public catalogue into a searchable vector database. It imports museum records, embeds them locally, opens a persistent Qdrant index, and shows the records retrieved for each question. OpenRouter can use those records to generate a cited answer.
+
+Explore the [project landing page](https://adventurewave-labs.github.io/gallery-index-rag/) or the [architecture diagram](docs/assets/gallery-index-rag-infographic.png).
+
+## Release downloads
+
+- [Source archive](https://github.com/adventurewave-labs/gallery-index-rag/releases/download/v0.1.0/gallery-index-rag-v0.1.0-source.tar.gz)
+- [Standalone landing page](https://github.com/adventurewave-labs/gallery-index-rag/releases/download/v0.1.0/gallery-index-rag-v0.1.0-landing.zip)
+- [SHA-256 checksums](https://github.com/adventurewave-labs/gallery-index-rag/releases/download/v0.1.0/SHA256SUMS)
 
 ## Open in GitHub Codespaces
 
-[Create a gallery-index-rag Codespace](https://codespaces.new/adventurewave-labs/gallery-index-rag). While the initial pull request is open, use the [demo branch Codespace](https://codespaces.new/adventurewave-labs/gallery-index-rag/tree/demo/gallery-index).
+[Create a gallery-index-rag Codespace](https://codespaces.new/adventurewave-labs/gallery-index-rag).
 
 The dev container installs Python dependencies and runs the preview on port 8080. Open **gallery-index-rag** in the Ports panel if a tab does not open automatically. Keep the port private.
 
@@ -34,3 +44,5 @@ The compressed [Art Institute of Chicago public API export](https://github.com/a
 The locally served [Water Lilies](https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Water_Lilies_-_1933.1157_-_Art_Institute_of_Chicago.jpg) and [Paris Street; Rainy Day](https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street,_Rainy_Day_-_1964.336_-_Art_Institute_of_Chicago.jpg) thumbnails were resized from the corresponding Art Institute images at Wikimedia Commons.
 
 The app sends only the current question and retrieved public museum evidence to OpenRouter when answer generation is enabled. The key stays in the server process. Qdrant runs in a single-process embedded mode, with the model cache and versioned snapshots under **.gallery/**. The [product requirements](specs/gallery-index-rag.md) record the three PRD rounds.
+
+The project’s software is available under the [MIT license](LICENSE). The museum assets and bundled fonts retain their respective licenses.
