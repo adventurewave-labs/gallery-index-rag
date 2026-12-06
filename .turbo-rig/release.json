@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "repository": "adventurewave-labs/gallery-index-rag",
+  "license": "MIT",
+  "license_holder": "Adventure Wave Labs",
+  "github": {
+    "visibility": "public",
+    "description": "Explore the Art Institute of Chicago collection with RAG. Build a Qdrant vector index in Codespaces, ask questions through OpenRouter, and inspect the museum records behind each answer.",
+    "topics": ["github-codespaces", "museum-data", "openrouter", "python", "qdrant", "rag", "retrieval-augmented-generation", "vector-search"],
+    "pages": {
+      "source_path": "/docs",
+      "homepage": "https://adventurewave-labs.github.io/gallery-index-rag/"
+    },
+    "uat": [
+      {"path": "", "contains": "Ask the art collection.", "link": "https://codespaces.new/adventurewave-labs/gallery-index-rag"},
+      {"path": "", "contains": "SHA-256 checksums", "link": "assets/gallery-index-rag-infographic.png"},
+      {"path": "assets/release.css", "contains": "--marine:"},
+      {"path": "assets/gallery-index-rag-infographic.svg", "contains": "Museum evidence"},
+      {"path": "assets/gallery-index-rag-banner.svg", "contains": "@keyframes float"}
+    ],
+    "discovery": {
+      "robots": "shared",
+      "agents": ["Googlebot", "OAI-SearchBot"],
+      "sitemap": "sitemap.xml",
+      "llms": "llms.txt",
+      "llms_full": "llms-full.txt",
+      "pages": [{"path": "", "lang": "en", "open_graph": true, "schema_types": ["SoftwareApplication"]}]
+    }
+  },
+  "artifacts": {
+    "readme": "README.md",
+    "readme_downloads": ["gallery-index-rag-{tag}-source.tar.gz", "gallery-index-rag-{tag}-landing.zip", "SHA256SUMS"],
+    "codespace_qa": {"script": "scripts/release-smoke.py", "asset": "gallery-index-rag-{tag}-source.tar.gz"},
+    "banner_svg": "docs/assets/gallery-index-rag-banner.svg",
+    "infographic_svg": "docs/assets/gallery-index-rag-infographic.svg",
+    "infographic_png": "docs/assets/gallery-index-rag-infographic.png",
+    "mark_svg": "docs/assets/gallery-index-rag-mark.svg",
+    "release_notes": "CHANGELOG.md"
+  }
+}
